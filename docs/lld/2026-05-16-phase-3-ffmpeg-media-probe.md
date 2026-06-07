@@ -279,7 +279,7 @@ Each file is small and single-purpose. The package has **zero** dependency on th
 - `type Verdict struct { Supported bool; Issues []string; Warnings []string; DominantCode string }`
 - `func Evaluate(r *MediaProbeResult) Verdict`
   - Allow-list (PRD §15.1 plus implementation_plan.md):
-    - Container `format_name` substring match: any of `"mov,mp4,m4a,3gp,3g2,mj2"`, `"matroska,webm"`, `"webm"`. (ffprobe reports comma-separated lists; substring match against the canonical short names.)
+    - Container `format_name` token match: any of `"mov,mp4,m4a,3gp,3g2,mj2"`, `"matroska,webm"`, `"webm"`, plus the standalone audio containers `mp3`, `wav`, `ogg`, `flac`. (ffprobe reports comma-separated lists; exact-match per comma-split token against the canonical short names. The audio containers pair with the audio codecs below so audio-only files are accepted.)
     - Audio codecs: `aac`, `opus`, `pcm_s16le`, `pcm_s24le`, `pcm_f32le`, `mp3`, `vorbis`, `flac`.
   - Sets `Supported=false` and `DominantCode = "UNSUPPORTED_CONTAINER"` when container is outside the allow-list.
   - Sets `Supported=false` and `DominantCode = "NO_AUDIO_STREAM"` when `r.Audio == nil`.
