@@ -33,6 +33,26 @@ func TestEvaluate_VP9OpusIsSupported(t *testing.T) {
 	}
 }
 
+func TestEvaluate_MP3AudioOnlyIsSupported(t *testing.T) {
+	_, v := eval(t, "mp3_audio_only.json")
+	if !v.Supported {
+		t.Errorf("expected supported, got %+v", v)
+	}
+	if len(v.Issues) != 0 {
+		t.Errorf("unexpected issues: %v", v.Issues)
+	}
+}
+
+func TestEvaluate_AACAudioOnlyIsSupported(t *testing.T) {
+	_, v := eval(t, "aac_audio_only.json")
+	if !v.Supported {
+		t.Errorf("expected supported, got %+v", v)
+	}
+	if len(v.Issues) != 0 {
+		t.Errorf("unexpected issues: %v", v.Issues)
+	}
+}
+
 func TestEvaluate_UnsupportedContainerSetsIssue(t *testing.T) {
 	_, v := eval(t, "unsupported_container.json")
 	if v.Supported {

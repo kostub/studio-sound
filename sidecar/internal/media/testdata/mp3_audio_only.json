@@ -1,0 +1,21 @@
+{
+  "format": {
+    "format_name": "mp3",
+    "format_long_name": "MP2/3 (MPEG audio layer 2/3)",
+    "duration": "1.044898",
+    "size": "16971",
+    "bit_rate": "129934"
+  },
+  "streams": [
+    {
+      "index": 0,
+      "codec_type": "audio",
+      "codec_name": "mp3",
+      "channels": 2,
+      "sample_rate": "44100",
+      "channel_layout": "stereo",
+      "bit_rate": "128000",
+      "disposition": {"default": 0}
+    }
+  ]
+}

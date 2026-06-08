@@ -14,6 +14,11 @@ type Verdict struct {
 var supportedContainerTokens = []string{
 	"mov", "mp4", "m4a", "3gp", "3g2", "mj2",
 	"matroska", "webm",
+	// Standalone audio containers. ffprobe reports these as the bare
+	// format_name; they pair with the audio codecs in supportedAudioCodecs
+	// (mp3, pcm_*, flac, vorbis, opus, aac) so audio-only files are accepted.
+	// Raw ADTS .aac files report format_name "aac".
+	"mp3", "wav", "ogg", "flac", "aac",
 }
 
 var supportedAudioCodecs = map[string]bool{
