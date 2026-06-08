@@ -16,8 +16,9 @@ var supportedContainerTokens = []string{
 	"matroska", "webm",
 	// Standalone audio containers. ffprobe reports these as the bare
 	// format_name; they pair with the audio codecs in supportedAudioCodecs
-	// (mp3, pcm_*, flac, vorbis, opus) so audio-only files are accepted.
-	"mp3", "wav", "ogg", "flac",
+	// (mp3, pcm_*, flac, vorbis, opus, aac) so audio-only files are accepted.
+	// Raw ADTS .aac files report format_name "aac".
+	"mp3", "wav", "ogg", "flac", "aac",
 }
 
 var supportedAudioCodecs = map[string]bool{
